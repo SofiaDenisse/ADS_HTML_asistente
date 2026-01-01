@@ -1,0 +1,31 @@
+npm install webpack webpack-cli webpack-dev-server --save-dev
+npm install react react-dom bootstrap
+npm install babel-loader @babel/core @babel/preset-env @babel/preset-react --save-dev
+npm install style-loader css-loader sass-loader node-sass --save-dev
+npm install html-webpack-plugin --save-dev
+npm install react-router-dom
+npm install sweetalert2
+
+
+//////////// GUIA RAPIDA PARA SABER COMO COMPILAR TODO CON EL FRONT Y EL BACK ////////////
+
+1. ARRANCAR EL BACKEND (JAVA TOMCAT)
+
+- Asegúrate de que tu base de datos MySQL esté encendida.
+- Verifica que la DB_URL y el DB_DRIVER en tu Servlets/LoginServlet.java sean correctos.
+- Verifica que las credenciales en Util/DB.java (root, 1234) sean las correctas.
+- Confirma que el filtro CORS está en Web Pages/WEB-INF/web.xml. -- Este filtro se activa porque el front esta en el puerto: 3000 y el back en el puerto: 8081, se utiliza para que se puedan comunicar en un mismo canal
+
+2. EJECUCION
+
+- Has un Clean and Build cada vez que actualices tu codigo en java. Esto empaquetará tu código Java en un archivo .war
+- Haz clic derecho en el proyecto y selecciona Run (Ejecutar).
+  - NetBeans iniciará tu servidor Apache Tomcat (o TomEE).
+  - Por defecto, Tomcat suele ejecutarse en el puerto 8080, pero si tu React está apuntando al puerto 8081
+    (http://localhost:8081/Login), asegúrate de que Tomcat esté configurado en ese puerto o cambia la URL en el código de React.
+
+3. Arrancar el frontEnd
+
+- Ejecuta npm start en la terminal de VisualStdio 
+  -Esto iniciará el Webpack Development Server, compilará tu código React/Bootstrap, y lo servirá, por defecto, 
+   en http://localhost:3000.
