@@ -24,9 +24,10 @@ class Login extends React.Component {
   }
 
   validar = () => {
-    this.setState({ isLoading: true });
+    // NO activar error aquí
+    this.setState({ isLoading: true, goError: false });
 
-    fetch(`http://localhost:8081/HTML_asistente/Login?User=${this.state.user}&password=${this.state.password}`)
+    fetch(`http://localhost:8080/HTML_asistente/Login?User=${this.state.user}&password=${this.state.password}`)
       .then(response => {
         if (!response.ok) {
           throw new Error('Error de red');
@@ -34,6 +35,8 @@ class Login extends React.Component {
         return response.json();
       })
       .then(usuario => {
+
+        // Usuario válido
         if (usuario.status === "yes" && usuario.tipo === "administrador") {
 
           Swal.fire({
@@ -46,14 +49,21 @@ class Login extends React.Component {
           this.setState({
             condition: true,
             tipousuario: 'administrador',
-            isLoading: false
+            isLoading: false,
+            goError: false
           });
 
-        } else {
+        } 
+        // Usuario inválido
+        else {
+
           this.setState({
+            user: '',
+            password: '',
             isLoading: false,
             goError: true
           });
+
         }
       })
       .catch(() => {
@@ -69,10 +79,12 @@ class Login extends React.Component {
   render() {
     const { condition, tipousuario, isLoading, goError } = this.state;
 
+    // LOGIN CORRECTO
     if (condition && tipousuario === "administrador") {
       return <Navigate to="/administrator" />;
     }
 
+    // LOGIN INCORRECTO
     if (goError) {
       return <Navigate to="/login-error" />;
     }
@@ -87,59 +99,74 @@ class Login extends React.Component {
 
     return (
       <div className="d-flex justify-content-center align-items-center w-100 bg-light min-vh-100">
-      <div className="card" style={{ maxWidth: '850px', width: '90%', borderRadius: '15px', boxShadow: '0 15px 40px rgba(0, 0, 0, 0.6)' }}>
-        <div className="row g-0">
+        <div
+          className="card"
+          style={{
+            maxWidth: '850px',
+            width: '90%',
+            borderRadius: '15px',
+            boxShadow: '0 15px 40px rgba(0, 0, 0, 0.6)'
+          }}
+        >
+          <div className="row g-0">
 
-          <div className="col-md-5 d-none d-md-block" style={backgroundStyle}></div>
+            <div
+              className="col-md-5 d-none d-md-block"
+              style={backgroundStyle}
+            ></div>
 
-          <div className="col-md-7 p-5 text-white"
-            style={{ background: '#343a40', borderTopRightRadius: '15px', borderBottomRightRadius: '15px' }}>
-
-            <h2 className="mb-4">Login</h2>
-            <p className="lead mb-4">Ingresa a tu cuenta</p>
-
-            <div className="mb-3">
-              <label className="form-label">Usuario</label>
-              <input
-                type="text"
-                id="user"
-                className="form-control"
-                value={this.state.user}
-                onChange={this.handleChange}
-                disabled={isLoading}
-              />
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label">Contraseña</label>
-              <input
-                type="password"
-                id="password"
-                className="form-control"
-                value={this.state.password}
-                onChange={this.handleChange}
-                disabled={isLoading}
-              />
-            </div>
-
-            <button
-              className="btn btn-warning w-100"
-              onClick={this.validar}
-              disabled={isLoading}
+            <div
+              className="col-md-7 p-5 text-white"
               style={{
-                backgroundColor: '#3a3de6ff',
-                borderColor: '#3a3de6ff',
-                fontWeight: '600',
-                letterSpacing: '0.5px',
-                color: 'white'
+                background: '#343a40',
+                borderTopRightRadius: '15px',
+                borderBottomRightRadius: '15px'
               }}
             >
-              {isLoading ? "Validando..." : "Iniciar Sesión"}
-            </button>
+              <h2 className="mb-4">Login</h2>
+              <p className="lead mb-4">Ingresa a tu cuenta</p>
 
+              <div className="mb-3">
+                <label className="form-label">Usuario</label>
+                <input
+                  type="text"
+                  id="user"
+                  className="form-control"
+                  value={this.state.user}
+                  onChange={this.handleChange}
+                  disabled={isLoading}
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label">Contraseña</label>
+                <input
+                  type="password"
+                  id="password"
+                  className="form-control"
+                  value={this.state.password}
+                  onChange={this.handleChange}
+                  disabled={isLoading}
+                />
+              </div>
+
+              <button
+                className="btn w-100 text-white"
+                onClick={this.validar}
+                disabled={isLoading}
+                style={{
+                  backgroundColor: '#3a3de6ff',
+                  borderColor: '#3a3de6ff',
+                  fontWeight: '600',
+                  letterSpacing: '0.5px'
+                }}
+              >
+                {isLoading ? "Validando..." : "Iniciar Sesión"}
+              </button>
+
+            </div>
           </div>
         </div>
-      </div>
       </div>
     );
   }
