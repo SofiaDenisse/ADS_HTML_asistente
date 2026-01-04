@@ -1,0 +1,381 @@
+// 1. DEFINICIÓN DE VARIABLES (Primero que nada)
+$primary: #0099ff;
+$body-bg: #f4f7f6;
+
+// 2. IMPORTAR BOOTSTRAP (Para que use tus variables)
+@use "sass:color";
+@use "bootstrap/scss/bootstrap";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; // Evita que el Navbar sticky tape el título de la sección
+}
+
+body {
+  max-width: 100%;
+  overflow-x: hidden; // Esto corta cualquier elemento que intente salirse por la derecha
+  padding-top: 10px;
+}
+
+// Aseguramos que el contenedor sticky tenga un punto de anclaje
+.sticky-top {
+  top: 0; // Obligatorio para que sepa dónde pegarse
+}
+
+// 3. TUS ESTILOS PERSONALIZADOS (Donde usas las variables)
+body {
+  padding-top: 10px;
+}
+
+.navbar {
+  min-height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.18); // Borde sutil más claro
+
+  // EFECTO CRISTAL
+  background-color: rgba(255, 255, 255, 0.7) !important; // Blanco semi-transparente
+  backdrop-filter: blur(10px) saturate(180%); // Desenfoque y realce de color
+  -webkit-backdrop-filter: blur(10px) saturate(180%); // Soporte para Safari
+
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1); // Sombra suave para dar profundidad
+}
+
+.nav-link {
+  color: #555;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $primary; // Aquí ya no marcará error porque se definió arriba
+  }
+}
+
+.rounded-5 {
+  border-radius: 2rem !important;
+}
+
+.transition-hover {
+  // Estado inicial: transición suave para todas las propiedades
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+
+  &:hover {
+    // Se levanta 12 píxeles hacia arriba
+    transform: translateY(-12px);
+
+    // Sombra más difusa y profunda para simular elevación
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+
+    // Efecto extra opcional: Zoom sutil a la imagen interna
+    img {
+      transform: scale(1.05);
+      transition: transform 0.5s ease;
+    }
+  }
+}
+
+// Aseguramos que la imagen no se salga de la carta al hacer zoom
+.card {
+  overflow: hidden;
+}
+
+
+
+
+//-----------------------------------------------CARRRUSELIMAGENESMULTIMEDIA------------------------------------------------//
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Reseting */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.content {
+  width: 100vw;
+  min-height: 80vh;
+}
+
+.content .container {
+  padding-top: 80px; // Aumentamos el espacio superior
+  padding-bottom: 80px; // Aumentamos el espacio inferior
+  max-width: 1200px; // Opcional: define un ancho máximo para que no se estire demasiado en pantallas 4K
+  box-shadow: 2px 15px 20px #1f1f1f10, -2px -8px 20px #1f1f1f1a;
+}
+
+
+.container .rollers {
+  flex: 0 0 230px;
+}
+
+.container .start-roller {
+  left: 0;
+  top: 0;
+  background-image: linear-gradient(to right, white 30%, #ffffff00);
+}
+
+.container .start-roller,
+.container .end-roller {
+  height: 100%;
+  width: 40px;
+  position: absolute;
+  z-index: 1;
+}
+
+.container .end-roller {
+  right: 0;
+  top: 0;
+  background-image: linear-gradient(to left, white 30%, rgba(255, 255, 255, 0));
+}
+
+.container .rollers .wrapper {
+  position: relative;
+  width: 1400px;
+  height: 100px;
+  margin: 0 0 20px 0;
+  flex: 0 0 auto;
+}
+
+.container .rollers .wrapper .items-container {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation-duration: 30s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+// Añade esto a tus estilos personalizados
+.fs-5.text-center {
+  margin-bottom: 60px !important; // Esto empuja los rollers hacia abajo
+}
+
+.container .rollers .wrapper .items-container.roll-LL {
+  animation-name: roll;
+}
+
+.container .rollers .wrapper .items-container.roll-RL {
+  animation-name: roll-reverse;
+  left: 100%;
+}
+
+.container .rollers .wrapper .items-container.reverse-roll-LL {
+  animation-name: roll-clockwise;
+  left: -100%;
+}
+
+.container .rollers .wrapper .items-container.reverse-roll-RL {
+  animation-name: roll-reverse-clockwise;
+  left: 100%;
+}
+
+@keyframes roll {
+  0% {
+    left: 0%;
+  }
+
+  100% {
+    left: -100%;
+  }
+}
+
+@keyframes roll-reverse {
+  0% {
+    left: 100%;
+  }
+
+  100% {
+    left: 0%;
+  }
+}
+
+@keyframes roll-clockwise {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 0%;
+  }
+}
+
+@keyframes roll-reverse-clockwise {
+  0% {
+    left: 0%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+
+.container .rollers .wrapper .items-container .item {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 20px;
+}
+
+.container .rollers .wrapper .items-container .item .company {
+  filter: grayscale(100%);
+  opacity: 0.2;
+  width: 100%;
+  object-fit: contain;
+}
+
+.container .rollers .wrapper .items-container .item .company:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  cursor: pointer;
+}
+
+.container img {
+  vertical-align: middle;
+}
+
+@media (max-width: 575.5px) {
+  .content {
+    padding: 20px;
+  }
+
+  .content .container {
+    padding: 20px;
+  }
+
+  .h3 {
+    font-size: calc(1.1rem + .6vw);
+  }
+
+  .fs-5 {
+    font-size: 0.9rem !important;
+  }
+
+  .container .rollers .wrapper .items-container .item .company {
+    opacity: 0.4;
+  }
+}
+
+/*-----------------------------------------------CARRRUSELIMAGENESMULTIMEDIA------------------------------------------------*/
+
+/*-----------------------------------------------FOOTER------------------------------------------------*/
+.footer-dark-gradient {
+  // Degradado negro profundo
+  background: linear-gradient(180deg, #0b1120 0%, #050811 100%) !important;
+  width: 100%;
+  overflow-x: hidden;
+
+  // Contenedor del logo para asegurar que sea grande
+  .footer-logo-container {
+    background: white; // Fondo blanco para resaltar el logo colorido
+    padding: 5px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+  }
+
+
+  .footer-logo-lg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  // Estilo de la caja de créditos (derecha)
+  .credit-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .text-info {
+      color: #00d4ff !important; // El tono celeste de tu referencia
+    }
+  }
+
+  .footer-link:hover {
+    color: #00d4ff !important;
+    opacity: 1 !important;
+  }
+}
+
+/*-----------------------------------------------FOOTER------------------------------------------------*/
+
+/*-----------------------------------------------LOGIN/REGISTER------------------------------------------------*/
+.login-page,
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px; 
+  // 1. CAMBIO: Aplicamos tu degradado específico
+  background: -webkit-linear-gradient(90deg, #3a3de6, #b6fbf8);
+  background: linear-gradient(90deg, #3a3de6, #b6fbf8);
+}
+
+.login-card, .register-card {
+  background: transparent !important; 
+  overflow: hidden; 
+  border: none !important; // 2. CAMBIO: Sin borde para que se vea más limpio sobre el degradado
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  max-width: 850px; 
+  width: 100%;
+  margin: auto;
+
+  // 3. CAMBIO: Ajustamos el padding de la sección del formulario para que sea más pequeño
+  .form-section {
+    background: #343a40; 
+    padding: 2.5rem !important; // Padding reducido para diseño compacto
+  }
+
+  .form-control {
+    background-color: white !important; 
+    border: 1px solid #ced4da;
+    color: #495057;
+    // 4. CAMBIO: Altura reducida para diseño compacto (en lugar de 3.5rem)
+    height: 2.8rem; 
+    font-size: 0.9rem;
+    border-radius: 6px;
+
+    &:focus {
+      border-color: #3a3de6; // Usamos el azul de tu degradado
+      box-shadow: 0 0 0 0.2rem rgba(58, 61, 230, 0.25);
+    }
+  }
+
+  // Estilo para el input-group (el icono del ojo)
+  .input-group-text {
+    background-color: white;
+    border-left: none;
+    color: #343a40;
+  }
+}
+
+// Estilo para la imagen lateral
+.login-side-img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+// Botón azul para que coincida con el fondo
+.btn-primary {
+  background-color: #3a3de6 !important;
+  border: none !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: color.adjust(#3a3de6, $lightness: -10%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(58, 61, 230, 0.4) !important;
+  }
+}
+
+.x-small {
+  font-size: 0.75rem;
+}
+/*-----------------------------------------------LOGIN/REGISTER------------------------------------------------*/
