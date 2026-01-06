@@ -12,7 +12,7 @@ import javax.servlet.http.*;
 public class RegisterServlet extends HttpServlet {
 
     private static final String DB_URL =
-        "jdbc:mysql://localhost:3307/usuarios?useSSL=false&serverTimezone=UTC";
+        "jdbc:mysql://localhost:3306/usuarios?useSSL=false&serverTimezone=UTC";
     private static final String DB_DRIVER =
         "com.mysql.cj.jdbc.Driver";
 

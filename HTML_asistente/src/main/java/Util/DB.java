@@ -101,4 +101,9 @@ public class DB implements java.io.Serializable
     public String getUrl() { return url; }
     public String getDriver() { return driver; }
 
+    // AGREGAR ESTO AL FINAL DE DB.java
+    // Necesario para poder usar PreparedStatement en el SaveServlet
+    public Connection getConnection() {
+        return con;
+    }
 }

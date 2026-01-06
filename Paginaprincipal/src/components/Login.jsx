@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import logoImg from '../images/supercode-logo.png';
 import loginSideImg from '../images/imgHTML.jpg';
 import Navbar from "./Navbar";
+// No necesitas importar Editor aquí, ya que navegas hacia él con rutas
 
 class Login extends React.Component {
   constructor() {
@@ -14,8 +15,8 @@ class Login extends React.Component {
       showPassword: false,
       condition: false,
       tipousuario: '',
-      isLoading: false
-      // Eliminamos goError ya que usaremos alertas
+      isLoading: false,
+      nombreReal: '' // Para guardar el nombre que nos devuelva la BD
     };
   }
 
@@ -27,53 +28,66 @@ class Login extends React.Component {
     this.setState({ showPassword: !this.state.showPassword });
   }
 
-  validar = (e) => { //cambie el validar completo
+  // --- FUNCIÓN CORREGIDA PARA USAR POST ---
+  validar = (e) => {
     e.preventDefault();
     this.setState({ isLoading: true });
 
-    fetch(`http://localhost:8081/HTML_asistente/Login?User=${this.state.user}&password=${this.state.password}`)
+    // 1. Empaquetamos los datos para POST
+    const params = new URLSearchParams();
+    params.append('usuario', this.state.user); // Java espera 'usuario'
+    params.append('password', this.state.password);
+
+    // 2. Enviamos la petición
+    // Nota: Asegúrate de que tu Servlet se llame 'LoginServlet' en el @WebServlet
+    fetch('http://localhost:8080/HTML_asistente/LoginServlet', { 
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: params
+    })
       .then(res => res.json())
       .then(usuario => {
-
-        if (usuario.status === "yes") {
+        
+        if (usuario.status === "success" || usuario.status === "yes") { // Aceptamos ambos por compatibilidad
+          
+          const nombre = usuario.nombre || this.state.user; // Usamos el nombre que devuelve Java o el del input
 
           if (usuario.tipo === "administrador") {
             Swal.fire("Bienvenido Admin", "", "success");
-            this.setState({ condition: true, tipousuario: 'administrador' });
+            this.setState({ condition: true, tipousuario: 'administrador', nombreReal: nombre });
           } else {
             Swal.fire("Bienvenido", "", "success");
-            this.setState({ condition: true, tipousuario: 'usuario' });
+            this.setState({ condition: true, tipousuario: 'usuario', nombreReal: nombre });
           }
 
-        } else if (usuario.status === "no") {
-
-          Swal.fire("Error", "Credenciales incorrectas", "error");
-          this.setState({ isLoading: false, user: '', password: '' });
-
         } else {
-
-          Swal.fire("Error", usuario.message || "Error interno del servidor", "error");
-          this.setState({ isLoading: false });
+          // Error de credenciales
+          Swal.fire("Error", "Credenciales incorrectas", "error");
+          this.setState({ isLoading: false, password: '' });
         }
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error(error);
         Swal.fire("Error", "Error de conexión con el servidor", "error");
         this.setState({ isLoading: false });
       });
   }
 
   render() {
-    const { condition, tipousuario, isLoading, showPassword } = this.state;
-    //cambio del if
+    const { condition, tipousuario, isLoading, showPassword, nombreReal } = this.state;
+    
+    // --- REDIRECCIÓN CORREGIDA ---
+    // Pasamos el 'state' para que el Editor sepa quién entró
     if (condition && tipousuario === "administrador")
-      return <Navigate to="/administrator" />;
+      return <Navigate to="/administrator" state={{ usuario: nombreReal }} />;
 
     if (condition && tipousuario === "usuario")
-      return <Navigate to="/editor" />;
+      return <Navigate to="/editor" state={{ usuario: nombreReal }} />;
 
     return (
       <>
-        {/* NAVBAR ARRIBA */}
         <Navbar />
       <div className="login-page d-flex align-items-center justify-content-center min-vh-100 px-3">
         <div className="container">
@@ -95,7 +109,6 @@ class Login extends React.Component {
                   {/* Columna de Formulario */}
                   <div className="col-md-7 p-4 p-lg-5 text-white" style={{ backgroundColor: '#343a40' }}>
                     <div className="text-center mb-4">
-                      {/* Agregamos tu logo aquí si lo deseas */}
                       <img src={logoImg} alt="Logo" style={{ height: '40px' }} className="mb-2" />
                       <h3 className="fw-bold m-0">Login</h3>
                       <p className="small opacity-75">Ingresa a tu cuenta</p>

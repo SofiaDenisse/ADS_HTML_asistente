@@ -1,3 +1,11 @@
-Servlets\RegisterServlet.class
+Servlets\GetFilesServlet.class
 Util\DB.class
+Servlets\DeleteServlet.class
+Servlets\LoadProjectsServlet.class
+Servlets\CreateProjectServlet.class
+Servlets\RegisterServlet.class
+Servlets\SaveServlet.class
+Servlets\UpdateProfileServlet.class
 Servlets\LoginServlet.class
+Servlets\SaveFileServlet.class
+Servlets\UploadFileServlet.class

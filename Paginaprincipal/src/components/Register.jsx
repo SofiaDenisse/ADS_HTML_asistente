@@ -29,7 +29,7 @@ const Register = () => {
                 data.append("email", e.target.email.value);
                 data.append("password", e.target.password.value);
 
-                fetch("http://localhost:8081/HTML_asistente/Register", {
+                fetch("http://localhost:8080/HTML_asistente/Register", {
                     method: "POST",
                     body: data
                 })
